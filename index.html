@@ -278,8 +278,8 @@ select option { background:#0d0e1c; }
 .box-num .res-desc { border-color:rgba(123,111,170,.12); }
 
 .res-number {
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(72px,18vw,100px); font-weight:300;
+  font-family: Century, 'Century Schoolbook', Georgia, serif;
+  font-size:clamp(48px,12vw,68px); font-weight:400;
   color:#a096d0; line-height:1;
   margin-bottom:4px;
   text-shadow:0 0 30px rgba(123,111,170,.4);
@@ -298,6 +298,36 @@ select option { background:#0d0e1c; }
   transition:color .2s;
 }
 .reset button:hover { color:var(--silver); }
+
+.btn-note-back {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 13px 32px;
+  background: linear-gradient(135deg, rgba(200,164,106,.15), rgba(200,164,106,.08));
+  border: 1px solid rgba(200,164,106,.4);
+  color: var(--gold);
+  border-radius: 2px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px;
+  letter-spacing: .32em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: all .28s;
+  position: relative;
+  overflow: hidden;
+}
+.btn-note-back::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(200,164,106,.18), transparent);
+  opacity: 0; transition: opacity .28s;
+}
+.btn-note-back:hover {
+  border-color: var(--gold2);
+  color: var(--moon);
+  box-shadow: 0 0 24px rgba(200,164,106,.12);
+}
+.btn-note-back:hover::before { opacity: 1; }
 
 /* ── animation ── */
 @keyframes rise {
@@ -424,6 +454,15 @@ select option { background:#0d0e1c; }
   <div class="results" id="results">
     <div class="results-grid">
 
+      <!-- 月星座 -->
+      <div class="result-box box-moon">
+        <p class="res-eyebrow">Moon Sign 月星座</p>
+        <span class="res-symbol" id="r-moon-sym"></span>
+        <div class="res-title" id="r-moon-name"></div>
+        <p class="res-sub" id="r-moon-deg"></p>
+        <p class="res-desc" id="r-moon-desc"></p>
+      </div>
+
       <!-- 数秘 -->
       <div class="result-box box-num">
         <p class="res-eyebrow">運命数</p>
@@ -434,17 +473,12 @@ select option { background:#0d0e1c; }
         <p class="res-desc" id="r-num-desc"></p>
       </div>
 
-      <!-- 月星座 -->
-      <div class="result-box box-moon">
-        <p class="res-eyebrow">Moon Sign 月星座</p>
-        <span class="res-symbol" id="r-moon-sym"></span>
-        <div class="res-title" id="r-moon-name"></div>
-        <p class="res-sub" id="r-moon-deg"></p>
-        <p class="res-desc" id="r-moon-desc"></p>
-      </div>
-
     </div>
-    <div class="reset"><button onclick="reset()">もう一度入力する</button></div>
+    <div class="reset">
+      <button onclick="reset()">もう一度入力する</button>
+      <br>
+      <a href="https://note.com/corebrand/n/n4efbb86765c9" class="btn-note-back">🌙 &nbsp; noteに戻る</a>
+    </div>
   </div>
 
 </div><!-- /wrap -->
@@ -483,18 +517,18 @@ select option { background:#0d0e1c; }
 
 /* ── moon sign data ── */
 const SIGNS=[
-  {name:'牡羊座',en:'Aries',     sym:'♈',desc:'感情は直感的で瞬発力があります。情熱のまま動き、スピードと新しさを愛する内なる魂。直感を信頼することがカギ。'},
-  {name:'牡牛座',en:'Taurus',    sym:'♉',desc:'感情は安定を求め、五感の喜びで満たされます。変化より継続を愛し、芸術的センスと粘り強さが際立つ。'},
-  {name:'双子座',en:'Gemini',    sym:'♊',desc:'感情は知的好奇心と結びつき、言葉で表現することで癒されます。軽やかさとユーモアが魅力の内面。'},
-  {name:'蟹座',  en:'Cancer',    sym:'♋',desc:'感情は深く繊細で、家族や故郷への愛着が強い。直感力と共感力に優れ、人の心に寄り添える魂。'},
-  {name:'獅子座',en:'Leo',       sym:'♌',desc:'感情は表現豊かで、認められることで輝きます。愛情深く、ドラマチックな体験を通じて成長する。'},
-  {name:'乙女座',en:'Virgo',     sym:'♍',desc:'感情は分析的。役に立つことで満たされ、細部への気づきが天才的。完璧への探求が内なる使命。'},
-  {name:'天秤座',en:'Libra',     sym:'♎',desc:'感情はバランスと調和を求めます。美しいものや公平さに反応し、関係性の中で最も輝く魂。'},
-  {name:'蠍座',  en:'Scorpio',   sym:'♏',desc:'感情は深く強く、秘密を好みます。変容と再生の力を持ち、本質を見抜く洞察力が際立つ。'},
-  {name:'射手座',en:'Sagittarius',sym:'♐',desc:'感情は自由と冒険を求め、哲学的な探求で満たされます。楽観性と拡張への欲求が原動力。'},
-  {name:'山羊座',en:'Capricorn', sym:'♑',desc:'感情は実直で忍耐強い。責任を果たすことで安心し、時間をかけて信頼を育む姿勢が美しい。'},
-  {name:'水瓶座',en:'Aquarius',  sym:'♒',desc:'感情は独立的で理想主義的。個性を大切にし、人類全体への愛を抱く革新的な内面を持つ。'},
-  {name:'魚座',  en:'Pisces',    sym:'♓',desc:'感情は柔らかく境界がなく、宇宙と繋がる感覚を持ちます。共感力と霊感が際立つ深い魂。'},
+  {name:'牡羊座',en:'Aries',     sym:'♈',desc:'直感的で情熱的な感情を持つあなた。スピードと新しさを愛し、真っ先に動き出す勇気が内なる魂に宿っています。金脈となる才能は、誰よりも先に行動できる開拓力と、燃えるような推進力です。'},
+  {name:'牡牛座',en:'Taurus',    sym:'♉',desc:'安定と五感の豊かな喜びを大切にするあなたの魂。変化より継続を愛し、じっくり積み上げる粘り強さが輝きます。金脈となる才能は、美の追求と深い集中力から生まれる、確かな価値と安心感。'},
+  {name:'双子座',en:'Gemini',    sym:'♊',desc:'知的好奇心が感情と結びつき、言葉で表現することで癒されるあなた。軽やかなユーモアが魅力の内なる魂です。金脈となる才能は、情報を繋ぎわかりやすく伝える、コミュニケーションの力。'},
+  {name:'蟹座',  en:'Cancer',    sym:'♋',desc:'深く繊細な感情を持ち、家族や大切な場所への愛着が強いあなた。直感力と共感力に優れ、人の心に自然と寄り添える魂です。金脈となる才能は、人の感情を丁寧に受け取る共感力と、深い人間理解。'},
+  {name:'獅子座',en:'Leo',       sym:'♌',desc:'表現豊かな感情を持ち、認められることで輝きを放つあなた。愛情深く、ドラマチックな体験を通じて成長していく魂です。金脈となる才能は、人を魅了するカリスマ性と、心を動かす表現力。'},
+  {name:'乙女座',en:'Virgo',     sym:'♍',desc:'分析的な感情を持ち、誰かの役に立つことで満たされるあなた。細部への気づきが天才的で、完璧への探求が内なる使命です。金脈となる才能は、本質を見抜く観察眼と、丁寧に整えて美しくする力。'},
+  {name:'天秤座',en:'Libra',     sym:'♎',desc:'バランスと調和を大切にするあなたの感情は、美しいものや公平さにとても敏感です。関係性の中で最も輝く魂。金脈となる才能は、洗練された美的センスと、人を自然と心地よくさせる調和の力。'},
+  {name:'蠍座',  en:'Scorpio',   sym:'♏',desc:'深く強く、秘密を好む感情を持つあなた。変容と再生の力を持ち、物事の本質を見抜く洞察力が際立つ魂です。金脈となる才能は、見えない真実を掴む洞察力と、深く変容させる静かな力。'},
+  {name:'射手座',en:'Sagittarius',sym:'♐',desc:'自由と冒険を求め、哲学的な探求で満たされる感情を持つあなた。楽観性と拡張への欲求が原動力の魂です。金脈となる才能は、世界を広げていく行動力と、大きなビジョンを語る表現力。'},
+  {name:'山羊座',en:'Capricorn', sym:'♑',desc:'実直で忍耐強い感情を持つあなた。責任を果たすことで安心し、時間をかけて信頼を丁寧に育む魂です。金脈となる才能は、コツコツ積み上げる継続力と、確かな成果を着実に生み出す実行力。'},
+  {name:'水瓶座',en:'Aquarius',  sym:'♒',desc:'独立的で理想主義的な感情を持つあなた。個性を大切にし、人類への深い愛を抱く革新的な内面の魂です。金脈となる才能は、時代の先を読む独自の視点と、革新的なアイデアを生み出す創造性。'},
+  {name:'魚座',  en:'Pisces',    sym:'♓',desc:'柔らかく境界がなく、宇宙と繋がる感覚を持つあなた。共感力と霊感が際立つ、深くて繊細な魂です。金脈となる才能は、人を癒す共感の力と、目に見えない世界を感じとる豊かな感性。'},
 ];
 
 /* ── numerology data ── */
